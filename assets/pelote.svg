@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-labelledby="title desc">
 <title id="title">Pelote de laine rose poudré</title><desc id="desc">Une pelote de laine rose clair avec des brins tressés et un fil qui se déroule.</desc>
-<defs><radialGradient id="w" cx="34%" cy="27%" r="75%"><stop offset="0" stop-color="#fff2f7"/><stop offset=".48" stop-color="#efb7cc"/><stop offset="1" stop-color="#c77f9d"/></radialGradient><filter id="s" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#9d6079" flood-opacity=".18"/></filter><clipPath id="c"><ellipse cx="253" cy="190" rx="142" ry="132"/></clipPath></defs>
-<ellipse cx="253" cy="332" rx="150" ry="18" fill="#d9b9c7" opacity=".25"/>
+<defs><radialGradient id="w" cx="34%" cy="27%" r="75%"><stop offset="0" stop-color="#fff8fb"/><stop offset=".48" stop-color="#f3cbd9"/><stop offset="1" stop-color="#dfa9bd"/></radialGradient><filter id="s" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#c98ca3" flood-opacity=".18"/></filter><clipPath id="c"><ellipse cx="253" cy="190" rx="142" ry="132"/></clipPath></defs>
+<ellipse cx="253" cy="332" rx="150" ry="18" fill="#ead4dd" opacity=".25"/>
 <g filter="url(#s)"><ellipse cx="253" cy="190" rx="142" ry="132" fill="url(#w)"/>
 <g clip-path="url(#c)" fill="none" stroke-linecap="round">
 <path d="M95 154 C160 58 329 48 405 143 C460 212 360 319 250 324 C135 330 62 247 95 154" stroke="#fff1f6" stroke-width="13" opacity=".9"/>
-<path d="M103 117 C180 196 327 254 397 166 M93 184 C179 99 319 90 412 211 M118 270 C200 180 330 149 389 111" stroke="#d98eaa" stroke-width="12"/>
+<path d="M103 117 C180 196 327 254 397 166 M93 184 C179 99 319 90 412 211 M118 270 C200 180 330 149 389 111" stroke="#e8b4c7" stroke-width="12"/>
 <path d="M112 140 C183 221 318 283 393 189 M109 218 C178 143 325 115 399 242 M150 303 C195 207 312 157 371 98" stroke="#fff5f8" stroke-width="9" opacity=".9"/>
-<path d="M133 77 C178 153 186 259 279 316 M216 55 C245 143 339 217 377 287 M321 63 C267 145 177 221 144 289" stroke="#e9a8c0" stroke-width="9"/>
-<path d="M89 198 C175 267 324 293 414 174 M128 93 C230 43 355 91 405 168" stroke="#b96f8c" stroke-width="6" opacity=".45"/>
+<path d="M133 77 C178 153 186 259 279 316 M216 55 C245 143 339 217 377 287 M321 63 C267 145 177 221 144 289" stroke="#f0c5d4" stroke-width="9"/>
+<path d="M89 198 C175 267 324 293 414 174 M128 93 C230 43 355 91 405 168" stroke="#d9a2b7" stroke-width="6" opacity=".45"/>
 </g></g>
-<path d="M354 280 C397 310 401 346 369 359 C337 372 310 353 322 334 C332 317 355 330 350 345 C347 354 334 355 330 348" fill="none" stroke="#d98eaa" stroke-width="9" stroke-linecap="round"/>
-<path d="M350 345 C326 382 277 385 249 372" fill="none" stroke="#e9b2c7" stroke-width="8" stroke-linecap="round"/>
+<path d="M354 280 C397 310 401 346 369 359 C337 372 310 353 322 334 C332 317 355 330 350 345 C347 354 334 355 330 348" fill="none" stroke="#e8b4c7" stroke-width="9" stroke-linecap="round"/>
+<path d="M350 345 C326 382 277 385 249 372" fill="none" stroke="#f3cbd9" stroke-width="8" stroke-linecap="round"/>
 <path d="M181 90 C216 70 260 66 294 75" fill="none" stroke="#fff8fb" stroke-width="7" stroke-linecap="round" opacity=".8"/>
 </svg>

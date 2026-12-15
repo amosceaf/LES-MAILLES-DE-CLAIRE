@@ -1,16 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-labelledby="title desc">
-<title id="title">Pelote de laine rose poudré</title><desc id="desc">Une pelote de laine rose clair avec des brins tressés et un fil qui se déroule.</desc>
-<defs><radialGradient id="w" cx="34%" cy="27%" r="75%"><stop offset="0" stop-color="#fff8fb"/><stop offset=".48" stop-color="#f3cbd9"/><stop offset="1" stop-color="#dfa9bd"/></radialGradient><filter id="s" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#c98ca3" flood-opacity=".18"/></filter><clipPath id="c"><ellipse cx="253" cy="190" rx="142" ry="132"/></clipPath></defs>
-<ellipse cx="253" cy="332" rx="150" ry="18" fill="#ead4dd" opacity=".25"/>
-<g filter="url(#s)"><ellipse cx="253" cy="190" rx="142" ry="132" fill="url(#w)"/>
-<g clip-path="url(#c)" fill="none" stroke-linecap="round">
-<path d="M95 154 C160 58 329 48 405 143 C460 212 360 319 250 324 C135 330 62 247 95 154" stroke="#fff1f6" stroke-width="13" opacity=".9"/>
-<path d="M103 117 C180 196 327 254 397 166 M93 184 C179 99 319 90 412 211 M118 270 C200 180 330 149 389 111" stroke="#e8b4c7" stroke-width="12"/>
-<path d="M112 140 C183 221 318 283 393 189 M109 218 C178 143 325 115 399 242 M150 303 C195 207 312 157 371 98" stroke="#fff5f8" stroke-width="9" opacity=".9"/>
-<path d="M133 77 C178 153 186 259 279 316 M216 55 C245 143 339 217 377 287 M321 63 C267 145 177 221 144 289" stroke="#f0c5d4" stroke-width="9"/>
-<path d="M89 198 C175 267 324 293 414 174 M128 93 C230 43 355 91 405 168" stroke="#d9a2b7" stroke-width="6" opacity=".45"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-labelledby="t d">
+<title id="t">Pelote de laine rose poudré</title><desc id="d">Une pelote ronde de laine rose poudré clair, douce et délicate.</desc>
+<defs>
+ <radialGradient id="y" cx="32%" cy="24%" r="78%"><stop offset="0" stop-color="#fffafd"/><stop offset=".38" stop-color="#f7e8ee"/><stop offset=".78" stop-color="#edcbd8"/><stop offset="1" stop-color="#d9aebe"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="#c99caf" flood-opacity=".2"/></filter>
+ <clipPath id="ball"><circle cx="255" cy="190" r="132"/></clipPath>
+</defs>
+<ellipse cx="255" cy="342" rx="132" ry="15" fill="#ead5de" opacity=".35"/>
+<g filter="url(#shadow)"><circle cx="255" cy="190" r="132" fill="url(#y)"/>
+<g clip-path="url(#ball)" fill="none" stroke-linecap="round">
+ <path d="M104 156 C146 65 255 34 343 90 C411 133 410 230 344 284 C273 342 161 311 111 243" stroke="#fffafd" stroke-width="13" opacity=".9"/>
+ <path d="M111 111 C163 184 270 254 395 194" stroke="#e4b9c9" stroke-width="10"/>
+ <path d="M97 197 C171 109 302 72 399 140" stroke="#fff7fa" stroke-width="12"/>
+ <path d="M132 293 C177 204 295 140 377 91" stroke="#e8c1cf" stroke-width="10"/>
+ <path d="M170 62 C196 150 310 235 355 315" stroke="#fff8fb" stroke-width="10"/>
+ <path d="M250 53 C221 143 154 215 119 271" stroke="#e5bdcc" stroke-width="9"/>
+ <path d="M305 65 C270 153 235 240 210 321" stroke="#fff8fb" stroke-width="9"/>
 </g></g>
-<path d="M354 280 C397 310 401 346 369 359 C337 372 310 353 322 334 C332 317 355 330 350 345 C347 354 334 355 330 348" fill="none" stroke="#e8b4c7" stroke-width="9" stroke-linecap="round"/>
-<path d="M350 345 C326 382 277 385 249 372" fill="none" stroke="#f3cbd9" stroke-width="8" stroke-linecap="round"/>
-<path d="M181 90 C216 70 260 66 294 75" fill="none" stroke="#fff8fb" stroke-width="7" stroke-linecap="round" opacity=".8"/>
 </svg>

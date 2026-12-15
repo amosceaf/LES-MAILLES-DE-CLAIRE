@@ -188,3 +188,55 @@ GRANT EXECUTE ON FUNCTION public.lmc_is_admin() TO anonymous,authenticated;
 GRANT EXECUTE ON FUNCTION public.lmc_claim_admin() TO anonymous,authenticated;
 GRANT EXECUTE ON FUNCTION public.lmc_get_review_product(uuid,bigint) TO anonymous,authenticated;
 GRANT EXECUTE ON FUNCTION public.lmc_submit_product_review(uuid,bigint,integer,text) TO anonymous,authenticated;
+
+-- Public, aggregated popularity only (no customer or order details are exposed).
+CREATE OR REPLACE VIEW public.lmc_product_popularity AS
+SELECT oi.product_id, sum(oi.quantity)::integer AS units_ordered,
+       count(DISTINCT oi.order_id)::integer AS order_count
+FROM public.lmc_order_items oi
+JOIN public.lmc_orders o ON o.id=oi.order_id
+WHERE o.status IN ('confirmed','preparing','shipped','completed')
+  AND oi.product_id IS NOT NULL
+GROUP BY oi.product_id;
+GRANT SELECT ON public.lmc_product_popularity TO anonymous,authenticated;
+
+-- Track inventory released by cancellation to avoid double-restocking.
+ALTER TABLE public.lmc_orders ADD COLUMN IF NOT EXISTS stock_released boolean NOT NULL DEFAULT false;
+
+CREATE OR REPLACE FUNCTION public.lmc_admin_update_order_status(p_order_id bigint,p_status text)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER
+SET search_path=public,pg_temp
+AS $$
+DECLARE
+  v_old_status text; v_released boolean; v_item record; v_stock integer;
+BEGIN
+  IF NOT public.lmc_is_admin() THEN RAISE EXCEPTION 'Accès administrateur requis.'; END IF;
+  IF p_status NOT IN ('pending','confirmed','preparing','shipped','completed','cancelled') THEN
+    RAISE EXCEPTION 'Statut de commande invalide.';
+  END IF;
+  SELECT status,stock_released INTO v_old_status,v_released
+  FROM public.lmc_orders WHERE id=p_order_id FOR UPDATE;
+  IF NOT FOUND THEN RAISE EXCEPTION 'Commande introuvable.'; END IF;
+  IF p_status='cancelled' AND NOT v_released THEN
+    FOR v_item IN SELECT product_id,quantity FROM public.lmc_order_items WHERE order_id=p_order_id LOOP
+      IF v_item.product_id IS NOT NULL THEN
+        UPDATE public.lmc_products SET stock_quantity=stock_quantity+v_item.quantity,updated_at=now()
+        WHERE id=v_item.product_id;
+      END IF;
+    END LOOP;
+    v_released:=true;
+  ELSIF v_old_status='cancelled' AND p_status<>'cancelled' AND v_released THEN
+    FOR v_item IN SELECT product_id,quantity FROM public.lmc_order_items WHERE order_id=p_order_id LOOP
+      IF v_item.product_id IS NOT NULL THEN
+        SELECT stock_quantity INTO v_stock FROM public.lmc_products WHERE id=v_item.product_id FOR UPDATE;
+        IF NOT FOUND OR v_stock < v_item.quantity THEN RAISE EXCEPTION 'Stock insuffisant pour réactiver la commande.'; END IF;
+        UPDATE public.lmc_products SET stock_quantity=stock_quantity-v_item.quantity,updated_at=now()
+        WHERE id=v_item.product_id;
+      END IF;
+    END LOOP;
+    v_released:=false;
+  END IF;
+  UPDATE public.lmc_orders SET status=p_status,stock_released=v_released,updated_at=now() WHERE id=p_order_id;
+  RETURN jsonb_build_object('success',true,'status',p_status,'stock_released',v_released);
+END $$;
+GRANT EXECUTE ON FUNCTION public.lmc_admin_update_order_status(bigint,text) TO authenticated;

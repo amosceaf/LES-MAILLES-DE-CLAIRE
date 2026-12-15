@@ -240,3 +240,9 @@ BEGIN
   RETURN jsonb_build_object('success',true,'status',p_status,'stock_released',v_released);
 END $$;
 GRANT EXECUTE ON FUNCTION public.lmc_admin_update_order_status(bigint,text) TO authenticated;
+
+-- Safe public projection of contact and delivery information; excludes admin preferences.
+CREATE OR REPLACE VIEW public.lmc_public_store_settings AS
+SELECT id,store_name,slogan,contact_email,whatsapp,address,delivery_info
+FROM public.lmc_store_settings;
+GRANT SELECT ON public.lmc_public_store_settings TO anonymous,authenticated;
